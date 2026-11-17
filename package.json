@@ -1,0 +1,19 @@
+{
+  "name": "tiktok-roblox-server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "tiktok-live-connector": "^2.4.2",
+    "ws": "^8.22.1"
+  }
+}
