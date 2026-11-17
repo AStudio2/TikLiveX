@@ -27,6 +27,8 @@ const wss = new WebSocketServer({ server });
 const robloxQueues = new Map();
 /** username -> { client, interval, paused, isDestroyed, viewers, totalLikes, profilePictureUrl } */
 const activeConnections = new Map();
+/** 🎯 tiktokName -> robloxUsername/Chat */
+const userRobloxCache = new Map();
 
 // 🖼️ Cache URL Avatar & RGBA Bytes untuk Penonton & Streamer
 const viewerAvatars = new Map();
@@ -233,6 +235,8 @@ function connectToTikTok(username) {
     }
 
     if (comment.length > 0) {
+      userRobloxCache.set(clean(uniqueId), comment);
+      
       console.log(`💬 @${username} ${nickname}: ${comment}`);
       broadcast(username, {
         type: "chat",
@@ -282,8 +286,9 @@ function connectToTikTok(username) {
 
     if (isComboFinished || isNoComboType || isBigGift) {
       const totalDiamonds = singleGiftCost * giftCount;
+      const savedRobloxName = userRobloxCache.get(clean(uniqueId)) || uniqueId;
 
-      console.log(`🎁 @${username} ${uniqueId}: ${giftName} x${giftCount} (${totalDiamonds}💎)`);
+      console.log(`🎁 @${username} ${uniqueId}: ${giftName} x${giftCount} (${totalDiamonds}💎) | Spawn Target: ${savedRobloxName}`);
 
       broadcast(username, {
         type: "gift",
@@ -296,6 +301,7 @@ function connectToTikTok(username) {
 
       getQueue(username).gifts.push({
         tiktokName: uniqueId,
+        robloxName: savedRobloxName,
         nickname: nickname,
         avatarUrl: avatarUrl,
         giftName,
