@@ -13,6 +13,7 @@
   "type": "commonjs",
   "dependencies": {
     "express": "^5.2.1",
+    "sharp": "^0.35.5",
     "tiktok-live-connector": "^2.4.2",
     "ws": "^8.22.1"
   }
