@@ -193,8 +193,8 @@ function extractAvatarUrl(user) {
   return "";
 }
 
-// ---- Koneksi TikTok --------------------------------------------------------
-function connectToTikTok(username) {
+// ---- Koneksi TikTok (Dengan SessionID & Jeda Anti Rate-Limit) --------------
+async function connectToTikTok(username) {
   getQueue(username);
 
   const existing = activeConnections.get(username);
@@ -203,10 +203,18 @@ function connectToTikTok(username) {
     return;
   }
 
-  console.log(`🔍 connecting @${username}…`);
+  // Beri jeda acak 500ms - 1500ms untuk mencegah spam request masif saat banyak user masuk
+  await new Promise((resolve) => setTimeout(resolve, Math.random() * 1000 + 500));
 
+  console.log(`🔍 connecting @${username}…`);
+  
+  // 🛡️ Menggunakan sessionId dari Environment Variable Railway untuk bypass rate-limit
   const client = new TikTokLiveConnection(username, {
+    sessionId: process.env.TIKTOK_SESSION_ID, 
     enableExtendedGiftInfo: false,
+    requestOptions: {
+      timeout: 15000
+    }
   });
 
   const state = { 
